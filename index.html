@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sriyaswanth | Tamil Nadu Vehicle Modeler & Crafter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* நவீன சிஎஸ்எஸ் வேரியபிள்கள் (Fire Gradient & Dark Mode) */
+        :root {
+            --bg-deep: #05070c;
+            --bg-surface: #0e1322;
+            --bg-card: #131a30;
+            --gradient-fire: linear-gradient(135deg, #ff3f3f 0%, #ff7b00 50%, #ffcc00 100%);
+            --fire-red: #ff3f3f;
+            --fire-orange: #ff7b00;
+            --text-light: #f8fafc;
+            --text-dark: #94a3b8;
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR SECTION */
+        header {
+            background-color: rgba(5, 7, 12, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background: var(--gradient-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        header nav a:hover {
+            color: var(--text-light);
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 8% 80px 8%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: radial-gradient(circle at center, #111a36 0%, var(--bg-deep) 70%);
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-head);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .fire-gradient-text {
+            background: var(--gradient-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            line-height: 1.8;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .btn-fire {
+            background: var(--gradient-fire);
+            color: #fff;
+            font-weight: 700;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 25px rgba(255, 123, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .btn-fire:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 123, 0, 0.6);
+        }
+
+        /* GENERAL SECTION HEADERS */
+        section {
+            padding: 100px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            letter-spacing: -0.5px;
+        }
+
+        /* ABOUT BOX */
+        .about-box {
+            background: linear-gradient(145deg, var(--bg-surface), #080b14);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .about-box p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            line-height: 1.9;
+        }
+
+        /* 🆕 UPDATED PROJECTS GRID (Clean Typography Style - Desktop Grid Fixed) */
+        .projects-grid {
+            display: grid;
+            /* டெஸ்க்டாப்ல 4 கார்டுகள் வரும்படி கிரிட் செட் செய்யப்பட்டுள்ளது */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; /* கார்டுகளுக்கு நடுவுல கச்சிதமான கேப் */
+            margin-top: 20px;
+        }
+
+        .project-card-clean {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .project-card-clean::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-fire);
+            opacity: 0.3;
+            transition: opacity 0.4s;
+        }
+
+        .project-card-clean:hover {
+            transform: translateY(-12px);
+            border-color: rgba(255, 123, 0, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 123, 0, 0.12);
+        }
+
+        .project-card-clean:hover::before {
+            opacity: 1;
+        }
+
+        .project-card-clean h3 {
+            font-family: var(--font-head);
+            font-size: 1.6rem; /* கிரிட் அதிகமாக இருப்பதால் கொஞ்சம் சிறியதாக்கப்பட்டுள்ளது */
+            margin-bottom: 8px;
+            color: var(--text-light);
+            letter-spacing: -0.5px;
+        }
+
+        .project-card-clean p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        .fire-tag {
+            display: inline-block;
+            background: rgba(255, 123, 0, 0.08);
+            color: #ff9f43;
+            border: 1px solid rgba(255, 123, 0, 0.15);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* CONTACT FORM SECTION */
+        .contact-container {
+            background: linear-gradient(135deg, var(--bg-surface) 0%, #060912 100%);
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 60px 40px;
+            border-radius: 28px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-family: var(--font-head);
+            font-size: 0.95rem;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: #070b14;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 14px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--fire-orange);
+            box-shadow: 0 0 10px rgba(255, 123, 0, 0.2);
+        }
+
+        .btn-submit {
+            background: var(--gradient-fire);
+            color: #fff;
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 123, 0, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #475569;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MOBILE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            header nav { display: none; }
+            .hero-text h1 { font-size: 2.6rem; }
+            .hero-text p { font-size: 1.1rem; }
+            .section-title { font-size: 2.2rem; }
+            .projects-grid { grid-template-columns: 1fr; gap: 25px; }
+            .project-card-clean { padding: 30px 20px; }
+            .contact-container { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Velmurugan Miniatures<span>.</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Deployments</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-text">
+            <h1>Tamil Nadu Vehicles <br>In <span class="fire-gradient-text">3D & Replicas</span></h1>
+            <p>I am a 15-year-old interface developer and technical artist specializing in frontend development, digital 3D vehicle styling, and high-precision cardboard vehicle crafting.</p>
+            <a href="#projects" class="btn-fire">View My Deployments</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">The Engineering Mission</h2>
+        <div class="about-box">
+            <p>My work centers around recreating the iconic heavy vehicles of Tamil Nadu with high structural perfection. By combining digital 3D asset modeling for simulations with handmade cardboard crafting, I reproduce hyper-detailed buses, transport trucks, and complex rig mechanisms like borewell vehicles, ensuring sharp geometric alignments and realistic scaling.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title" style="text-align: center;">Heavy Vehicle Deployments</h2>
+        
+        <div class="projects-grid">
+            
+            <div class="project-card-clean">
+                <div>
+                    <h3>TNSTC & Local Bus Customization</h3>
+                    <span class="fire-tag">Digital 3D Asset</span>
+                    <p>Advanced digital 3D environmental modeling and asset modification for heavy passenger buses. Focused on realistic skin texturing, body styling, and accurate physics setups compatible with simulation platforms.</p>
+                </div>
+            </div>
+
+            <div class="project-card-clean">
+                <div>
+                    <h3>Custom Handmade Transport Trucks</h3>
+                    <span class="fire-tag">Cardboard Scale Model</span>
+                    <p>Highly precise scale models of heavy-duty Indian cargo trucks built entirely from layered cardboard sheets. Features detailed structural execution of custom driver cabins, carrier bodies, and alignment setups.</p>
+                </div>
+            </div>
+
+            <div class="project-card-clean">
+                <div>
+                    <h3>Borewell Rig Machine Scaling</h3>
+                    <span class="fire-tag">Heavy Rig Craft</span>
+                    <p>An intricate structural crafting project replicating heavy borewell rig trucks. Designed from scratch using processed cardboard, focusing on complex rig tower symmetries, chassis mechanics, and rigid material scaling.</p>
+                </div>
+            </div>
+
+            <div class="project-card-clean">
+                <div>
+                    <h3>Custom Heavy Lorry - Fabrication Drawings</h3>
+                    <span class="fire-tag">Technical Drawing</span>
+                    <p>Exclusive drafting and sketching blueprints for heavy-duty Tamil Nadu transport trucks. Focused on micro-scale body dimensions, window alignments, and rear carrier physics to ensure tactile realism in miniature fabrication.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" style="text-align: center;">
+        <h2 class="section-title">Let's Launch Something Neat</h2>
+        
+        <div class="contact-container">
+            <p style="color: var(--text-dark); font-size: 1.1rem;">Send a direct dispatch right from this terminal.</p>
+            
+            <form class="contact-form" action="javascript:sendMail();">
+                <div class="form-group">
+                    <label for="name">First Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Type your message here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function sendMail() {
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var msg = document.getElementById('message').value;
+            
+            var targetEmail = "your-email@gmail.com"; // இங்க உங்க மெயில் ஐடியை மாத்திக்கோங்க ப்ரோ
+            
+            var subject = "Portfolio Contact from " + name;
+            var body = "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + msg;
+            
+            window.location.href = "mailto:" + targetEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        }
+    </script>
+
+    <footer>
+        <p>&copy; 2026 Sriyaswanth. All heavy systems operational.</p>
+    </footer>
+
+</body>
+</html>
